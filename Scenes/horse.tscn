@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://cly5hwqln8d53"]
+
+[ext_resource type="Script" uid="uid://dnind3j3gnhuy" path="res://Scenes/horse.gd" id="1_8yyqj"]
+[ext_resource type="Texture2D" uid="uid://meafkti78dqt" path="res://Sprites/horse.png" id="1_guxo3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8yyqj"]
+
+[node name="Horse" type="CharacterBody2D"]
+script = ExtResource("1_8yyqj")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-1.07288e-06, -8.34465e-07)
+scale = Vector2(0.19469, 0.164179)
+texture = ExtResource("1_guxo3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_8yyqj")

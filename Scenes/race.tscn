@@ -1,0 +1,72 @@
+[gd_scene load_steps=10 format=3 uid="uid://bcdlbup3laucr"]
+
+[ext_resource type="Script" uid="uid://cgu6gxolfhr1o" path="res://Scenes/race.gd" id="1_fqxj3"]
+[ext_resource type="PackedScene" uid="uid://cly5hwqln8d53" path="res://Scenes/horse.tscn" id="2_fb677"]
+[ext_resource type="Texture2D" uid="uid://beangli61ed0o" path="res://Sprites/squaree.png" id="2_gulhy"]
+[ext_resource type="Texture2D" uid="uid://8bogldjlwjvf" path="res://Sprites/1x1white.png" id="4_fb677"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fb677"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gulhy"]
+size = Vector2(96.875, 86.625)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p32jy"]
+size = Vector2(94, 92)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d327a"]
+size = Vector2(66.5, 91.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ag18q"]
+size = Vector2(122, 108.5)
+
+[node name="Race" type="Node2D"]
+script = ExtResource("1_fqxj3")
+horse_scene = ExtResource("2_fb677")
+
+[node name="Horses" type="Node2D" parent="."]
+
+[node name="Carrot" type="Area2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Carrot"]
+texture = ExtResource("2_gulhy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Carrot"]
+shape = SubResource("RectangleShape2D_fb677")
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="WallTop" type="StaticBody2D" parent="Walls"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallTop"]
+position = Vector2(-5, -161)
+shape = SubResource("RectangleShape2D_gulhy")
+
+[node name="Visual" type="Sprite2D" parent="Walls/WallTop"]
+texture = ExtResource("4_fb677")
+
+[node name="WallBottom" type="StaticBody2D" parent="Walls"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallBottom"]
+position = Vector2(112, -159)
+shape = SubResource("RectangleShape2D_p32jy")
+
+[node name="Visual" type="Sprite2D" parent="Walls/WallBottom"]
+texture = ExtResource("4_fb677")
+
+[node name="WallLeft" type="StaticBody2D" parent="Walls"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallLeft"]
+position = Vector2(-113, -148)
+shape = SubResource("RectangleShape2D_d327a")
+
+[node name="Visual" type="Sprite2D" parent="Walls/WallLeft"]
+texture = ExtResource("4_fb677")
+
+[node name="WallRight" type="StaticBody2D" parent="Walls"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallRight"]
+position = Vector2(258, -158)
+shape = SubResource("RectangleShape2D_ag18q")
+
+[node name="Visual" type="Sprite2D" parent="Walls/WallRight"]
+texture = ExtResource("4_fb677")
