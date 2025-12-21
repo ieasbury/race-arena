@@ -6,11 +6,30 @@ extends Node2D
 
 var horses: Array = []
 
+enum RaceState {
+	READY,
+	RUNNING,
+	FINISHED
+}
+
+var race_state := RaceState.READY
+
 
 func _ready() -> void:
 	_setup_walls()
 	_spawn_horses()
+	# Don't start yet. Press Space/Enter to begin.
+
+
+func _input(event: InputEvent) -> void:
+	if race_state == RaceState.READY and event.is_action_pressed("ui_accept"):
+		start_race()
+
+
+func start_race() -> void:
+	race_state = RaceState.RUNNING
 	_start_all_horses()
+	print("Race started")
 
 
 func _setup_walls() -> void:
